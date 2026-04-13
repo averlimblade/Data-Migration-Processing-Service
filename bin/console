@@ -1,0 +1,12 @@
+#!/usr/bin/env php
+<?php
+
+use App\Kernel;
+use Symfony\Bundle\FrameworkBundle\Console\Application;
+
+require dirname(__DIR__) . '/config/bootstrap.php';
+
+$debug = filter_var($_SERVER['APP_DEBUG'] ?? true, FILTER_VALIDATE_BOOL);
+$kernel = new Kernel($_SERVER['APP_ENV'] ?? 'dev', $debug);
+$application = new Application($kernel);
+$application->run();

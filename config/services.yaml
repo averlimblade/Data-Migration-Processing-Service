@@ -1,0 +1,22 @@
+parameters:
+    app.import_batch_size: '%env(int:IMPORT_BATCH_SIZE)%'
+    app.retry_attempts: '%env(int:RETRY_ATTEMPTS)%'
+
+services:
+    _defaults:
+        autowire: true
+        autoconfigure: true
+        bind:
+            $batchSize: '%app.import_batch_size%'
+            $retryAttempts: '%app.retry_attempts%'
+            $processors: !tagged_iterator app.record_processor
+
+    App\:
+        resource: '../src/'
+        exclude:
+            - '../src/Entity/'
+            - '../src/Kernel.php'
+
+    App\Processor\:
+        resource: '../src/Processor/'
+        tags: ['app.record_processor']

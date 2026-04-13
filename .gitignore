@@ -1,0 +1,8 @@
+/vendor/
+/.idea/
+/.phpunit.cache/
+/.phpunit.result.cache
+/.env.local
+/.env.*.local
+/var/*
+!/var/.gitkeep

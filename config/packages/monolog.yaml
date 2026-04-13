@@ -1,0 +1,12 @@
+monolog:
+    handlers:
+        console:
+            type: stream
+            path: 'php://stdout'
+            level: info
+            channels: ['!event']
+        error:
+            type: stream
+            path: 'php://stderr'
+            level: error
+            channels: ['!event']
